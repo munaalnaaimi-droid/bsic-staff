@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شاشة الموظفين · مركز البريمي للعلوم والابتكار</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d7262b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شاشة الموظفين">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<style>
+  html,body{margin:0;height:100%;background:#fbfaf7;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  .load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:Tajawal,system-ui,sans-serif;color:#4a4a55;font-weight:700}
+  .load img{height:130px}
+</style>
+</head>
+<body>
+<div class="load" id="load"><img src="icons/icon-192.png" alt=""><div>جارٍ تحميل شاشة الموظفين…</div></div>
+<script>
+  /* the staff screen itself (design and hourly data) lives in the bsic-booking app; this page only shows it under its own link */
+  var h = /^#(display|extview)/.test(location.hash) ? location.hash : "#display";
+  var f = document.createElement("iframe");
+  f.title = "شاشة الموظفين"; f.src = "../bsic-booking/staff.html" + h;
+  f.onload = function(){ var l=document.getElementById("load"); if(l) l.remove();
+    try{ f.contentWindow.addEventListener("hashchange", function(){ history.replaceState(null, "", f.contentWindow.location.hash); }); }catch(_){} };
+  document.body.appendChild(f);
+  if ("serviceWorker" in navigator) window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+</script>
+</body>
+</html>
